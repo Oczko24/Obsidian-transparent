@@ -2186,7 +2186,6 @@ body.is-popout-window .view-header {
 
 /* ---- TRUE GPU OPTIMIZATIONS ---- */
 /* Isolate all backdrop filters into their own GPU composite layers */
-.workspace-ribbon,
 .workspace-tab-header-container,
 .workspace-leaf,
 .view-header {
