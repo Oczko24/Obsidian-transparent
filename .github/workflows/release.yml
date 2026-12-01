@@ -3,7 +3,8 @@ name: Release Obsidian Theme
 on:
   push:
     tags:
-      - '*' # Runs on every pushed tag
+      - '[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch:
 
 jobs:
   release:
@@ -14,22 +15,38 @@ jobs:
       attestations: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+
+      - name: Read and verify manifest version
+        id: version
+        run: |
+          VERSION=$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Error: manifest.json version '$VERSION' is not valid semver (X.Y.Z without v prefix)"
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref_name }}" != "$VERSION" ]; then
+            echo "Error: Git tag '${{ github.ref_name }}' does not match manifest.json version '$VERSION'"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Attest Build Provenance
-        uses: actions/attest-build-provenance@v1
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             theme.css
             manifest.json
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: Create and Publish Release
+        uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: ${{ steps.version.outputs.version }}
           files: |
             theme.css
             manifest.json
           generate_release_notes: true
-          draft: true
+          draft: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
