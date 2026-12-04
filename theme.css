@@ -365,6 +365,12 @@ settings:
         type: class-toggle
         default: false
     -
+        id: disable-sidebar-nav-pill
+        title: "Disable Collapsible Sidebar Nav Bar"
+        description: "Turn off the auto-hiding sidebar action pill and restore Obsidian's default always-visible navigation buttons."
+        type: class-toggle
+        default: false
+    -
         id: mobile-exclusive-section
         title: "📱 Mobile Exclusive"
         type: heading
@@ -894,6 +900,51 @@ body:not(.obsidian-classic-tree).is-mobile .nav-files-container > * {
   display: flex;
   flex-flow: column nowrap;
   gap: 2px 0;
+}
+
+/* ===================== Collapsible Sidebar Nav Pill ===================== */
+body:not(.is-mobile):not(.disable-sidebar-nav-pill) .workspace-split.mod-sidedock .nav-header {
+  position: relative;
+  padding: 10px var(--size-4-2);
+}
+
+body:not(.is-mobile):not(.disable-sidebar-nav-pill) .workspace-split.mod-sidedock .nav-header:has(> .nav-buttons-container:not(:empty))::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0 auto;
+  margin-inline: auto;
+  width: 32px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--icon-color) 18%, transparent);
+  pointer-events: none;
+}
+
+body:not(.is-mobile):not(.disable-sidebar-nav-pill) .workspace-split.mod-sidedock .nav-header:has(> .nav-buttons-container:not(:empty)):is(:hover, :focus-within)::before {
+  opacity: 0;
+}
+
+body:not(.is-mobile):not(.disable-sidebar-nav-pill) .workspace-split.mod-sidedock .nav-buttons-container:not(:empty) {
+  align-items: flex-end;
+  align-content: flex-end;
+  height: 0;
+  interpolate-size: allow-keywords;
+  overflow-y: clip;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body:not(.is-mobile):not(.disable-sidebar-nav-pill) .workspace-split.mod-sidedock .nav-header:is(:hover, :focus-within) > .nav-buttons-container:not(:empty) {
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body:not(.is-mobile):not(.disable-sidebar-nav-pill):not(.no-animation) .workspace-split.mod-sidedock .nav-header:has(> .nav-buttons-container:not(:empty))::before,
+body:not(.is-mobile):not(.disable-sidebar-nav-pill):not(.no-animation) .workspace-split.mod-sidedock .nav-buttons-container:not(:empty) {
+  transition-property: height, opacity;
+  transition-duration: calc(var(--animationspeed) * 0.8);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
@@ -1595,6 +1646,7 @@ body.is-mobile.disable-drawer-dimming .clickable-icon.workspace-drawer-header-ic
 .workspace-drawer-inner {
   -webkit-backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
   backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+  transition: width cubic-bezier(0.16, 1, 0.3, 1) var(--anim-duration-slow);
 }
 
 body.is-mobile.disable-drawer-dimming .workspace-drawer-inner {
@@ -2183,21 +2235,6 @@ body.is-popout-window .view-header {
 }
 
 
-
-/* ---- TRUE GPU OPTIMIZATIONS ---- */
-/* Isolate all backdrop filters into their own GPU composite layers */
-.workspace-tab-header-container,
-.workspace-leaf,
-.view-header {
-  will-change: transform;
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-}
-
-/* WORKAROUND: CSS Containment for the drawer */
-.workspace-drawer-inner {
-  contain: strict;
-}
 
 /* fixes for newest version */
 
