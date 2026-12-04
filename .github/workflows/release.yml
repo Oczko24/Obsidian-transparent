@@ -38,7 +38,7 @@ jobs:
             theme.css
             manifest.json
 
-      - name: Create and Publish Release
+      - name: Create Draft Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.version.outputs.version }}
@@ -47,6 +47,6 @@ jobs:
             theme.css
             manifest.json
           generate_release_notes: true
-          draft: false
+          draft: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
