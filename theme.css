@@ -1005,10 +1005,6 @@ body:not(.is-popout-window):not(.is-phone) .modal.mod-settings {
 }
 
 
-.is-tablet .workspace-drawer-tab-options-list {
-  background-color: #000000;
-}
-
 /* remember that phone and mobile are two different things, just so you don't get confused when editing after a break 
 is-phone
 is-tablet
@@ -1534,17 +1530,6 @@ body .mobile-toolbar .mobile-toolbar-floating-options {
   opacity: 1;
 }
 
-/* mod-raised is applied by Obsidian during tab-switching transitions.
-   backdrop-filter: blur() on this element forces a full GPU repaint on
-   every card switch, adding ~1 s of visible lag on mobile.
-   Removed blur here — transparent background is enough since the
-   blurred wallpaper already shows through the workspace. */
-.is-mobile .mod-raised {
-  /* backdrop-filter intentionally omitted — see comment above */
-  contain: layout style;
-  transform: translateZ(0);
-}
-
 .is-phone .workspace-split {
   padding-top: 0;
 }
@@ -1556,8 +1541,11 @@ body .mobile-toolbar .mobile-toolbar-floating-options {
 }
 
 /* right sidebar menu for those extensions */
-.is-phone .workspace-drawer-tab-options-list {
+.is-mobile .workspace-drawer-tab-options-list {
   background-color: #000000;
+  border-radius: 26px;
+  transform: translateZ(0);
+  will-change: transform, opacity;
 }
 
 .is-phone .menu-group .menu-item:not(.is-label):after {
@@ -1881,6 +1869,17 @@ body.no-animation *::after {
   transition-duration: 0s;
   animation-duration: 0s;
 }
+
+/* Optional: respect OS-level reduced motion preference
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s;
+    animation-duration: 0s;
+  }
+}
+*/
 
 /* ===================== No animations ===================== */
 
@@ -2279,9 +2278,6 @@ body.is-popout-window .view-header {
   background-color: var(--tr);
 }
 
-.is-mobile .workspace-drawer-tab-options-list {
-  border-radius: 26px;
-}
 /* it is incredible that you can change only one var instead of changing every thing at once */
 body.is-mobile.is-phone {
   --raised-background: var(--tr);
