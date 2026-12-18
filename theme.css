@@ -1648,8 +1648,8 @@ body.show-scrollbars ::-webkit-scrollbar-thumb {
 
 
 .is-mobile.is-floating-nav .mod-raised {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 
