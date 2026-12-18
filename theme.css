@@ -1505,17 +1505,33 @@ body.hide-canvas-dots svg.canvas-background {
   z-index: 15;
 }
 
-.mobile-toolbar-options-list {
-  background-color: var(--tr);
-  -webkit-backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
-  backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+/* Mobile toolbar: single unified glass blur + UI brightness, stripping nested/raised backgrounds and filters */
+body .mobile-toolbar,
+body .mobile-toolbar.mod-raised,
+body .mobile-toolbar .mod-raised,
+body .mobile-toolbar .mobile-toolbar-options-list {
+  background: var(--tr);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   border-color: var(--tr);
 }
 
-/* github issue #4 fix */
+body.is-mobile.is-floating-nav.is-ios .mobile-toolbar.mod-raised::after,
+body.is-mobile.is-floating-nav.is-ios .mobile-toolbar .mod-raised::after,
+body .mobile-toolbar.mod-raised::after,
+body .mobile-toolbar .mod-raised::after {
+  display: none;
+}
 
-.mobile-toolbar {
-  background-color: var(--tr);
+body .mobile-toolbar .mobile-toolbar-options-list-container,
+body .mobile-toolbar .mobile-toolbar-floating-options {
+  background: var(--tr);
+  -webkit-backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+  backdrop-filter: brightness(var(--brightness)) blur(var(--ui-blur));
+  border-color: var(--tr);
+  box-shadow: none;
+  opacity: 1;
 }
 
 /* mod-raised is applied by Obsidian during tab-switching transitions.
@@ -1632,9 +1648,10 @@ body.show-scrollbars ::-webkit-scrollbar-thumb {
 
 
 .is-mobile.is-floating-nav .mod-raised {
-  -webkit-backdrop-filter: brightness(var(--brightness)) blur(12px);
-  backdrop-filter: brightness(var(--brightness)) blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
+
 
 /* Remove backdrop-filter specifically from the settings icon in the mobile drawer header when beta option is enabled */
 body.is-mobile.disable-drawer-dimming .clickable-icon.workspace-drawer-header-icon.mod-raised.mod-settings {
@@ -2251,5 +2268,18 @@ body.is-popout-window .view-header {
 .is-phone .modal.mod-settings .vertical-tab-nav-item-title,
 .is-phone .modal.mod-settings .setting-search-result-tab-text {
   border-bottom: 0;
+}
+
+.is-mobile .menu .suggestion-group .suggestion-item:not(.is-label),
+.is-phone .menu .bases-toolbar-menu-action:not(.is-label),
+.is-phone .menu-item:not(.is-label),
+.is-mobile .community-item,
+.is-mobile .community-modal-meta,
+.is-mobile .community-modal-readme {
+  background-color: var(--tr);
+}
+
+.is-mobile .workspace-drawer-tab-options-list {
+  border-radius: 26px;
 }
 
