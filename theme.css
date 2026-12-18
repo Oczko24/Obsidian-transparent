@@ -2282,15 +2282,7 @@ body.is-popout-window .view-header {
 .is-mobile .workspace-drawer-tab-options-list {
   border-radius: 26px;
 }
-
-body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar).mod-raised,
-body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar) .mod-raised {
+/* it is incredible that you can change only one var instead of changing every thing at once */
+body.is-mobile.is-phone {
   --raised-background: var(--tr);
-  background: var(--tr);
-  background-color: var(--tr);
-}
-
-body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar).mod-raised::after,
-body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar) .mod-raised::after {
-  display: none;
 }
