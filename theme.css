@@ -2283,3 +2283,14 @@ body.is-popout-window .view-header {
   border-radius: 26px;
 }
 
+body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar).mod-raised,
+body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar) .mod-raised {
+  --raised-background: var(--tr);
+  background: var(--tr);
+  background-color: var(--tr);
+}
+
+body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar).mod-raised::after,
+body.is-mobile.is-phone :is(.view-actions, .view-header-left, .mobile-navbar) .mod-raised::after {
+  display: none;
+}
