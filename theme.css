@@ -285,9 +285,9 @@ settings:
         type: class-toggle
         default: false
     -
-        id: disable-splash-screen
-        title: "Disable Startup Animation (Splash Screen)"
-        description: "Turn off the fade-in and scale-up reveal of the vault workspace on startup."
+        id: enable-splash-screen
+        title: "Enable Startup Animation (Splash Screen)"
+        description: "Turn on the fade-in and scale-up reveal of the vault workspace on startup."
         type: class-toggle
         default: false
     -
@@ -1889,7 +1889,7 @@ body.no-animation *::after {
 /* this is not my code in general it is inspired by */
 /* Benjamin Fernandez - github.com/benfernandezmedia */
 
-body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window)::before {
+body.enable-splash-screen:not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window)::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -1899,7 +1899,7 @@ body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-pr
   animation: splashFade 2.5s ease forwards;
 }
 
-body:not(.disable-splash-screen):not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window) .workspace {
+body.enable-splash-screen:not(.no-animation):not(.enchanted-animations-present):not(.is-popout-window) .workspace {
   animation: vaultReveal 1.2s ease 1.2s backwards;
 }
 
