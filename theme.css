@@ -173,6 +173,98 @@ settings:
         step: 1
         format: px
     -
+        id: containers-section
+        title: "🪟 Containers"
+        type: heading
+        level: 1
+        collapsed: false
+    -
+        id: transparent-containers
+        title: "Enable Transparent Containers"
+        description: "Wrap note panes and sidebars in translucent glass-like containers with subtle borders and rounded corners."
+        type: class-toggle
+        default: false
+    -
+        id: containers-no-sidebars
+        title: "Exclude Sidebars"
+        description: "Apply container styling only to main note panes, leaving left and right sidebars unchanged."
+        type: class-toggle
+        default: false
+    -
+        id: container-color
+        title: "Container Base Color"
+        description: "Base color used for the translucent container background."
+        type: variable-themed-color
+        opacity: false
+        format: rgb-split
+        default-dark: '#121216'
+        default-light: '#ffffff'
+    -
+        id: container-note-opacity-dark
+        title: "Note Container Opacity (Dark)"
+        description: "Background opacity for main note containers in Dark mode."
+        type: variable-number-slider
+        default: 0.45
+        min: 0
+        max: 1
+        step: 0.01
+    -
+        id: container-note-opacity-light
+        title: "Note Container Opacity (Light)"
+        description: "Background opacity for main note containers in Light mode."
+        type: variable-number-slider
+        default: 0.55
+        min: 0
+        max: 1
+        step: 0.01
+    -
+        id: container-sidebar-opacity-dark
+        title: "Sidebar Container Opacity (Dark)"
+        description: "Background opacity for sidebar containers in Dark mode."
+        type: variable-number-slider
+        default: 0.35
+        min: 0
+        max: 1
+        step: 0.01
+    -
+        id: container-sidebar-opacity-light
+        title: "Sidebar Container Opacity (Light)"
+        description: "Background opacity for sidebar containers in Light mode."
+        type: variable-number-slider
+        default: 0.45
+        min: 0
+        max: 1
+        step: 0.01
+    -
+        id: container-radius
+        title: "Container Border Radius"
+        description: "Corner roundness of note and sidebar containers."
+        type: variable-number-slider
+        default: 10
+        min: 0
+        max: 24
+        step: 1
+        format: px
+    -
+        id: container-border-opacity
+        title: "Container Border Opacity"
+        description: "Visibility of the subtle border around containers. 0 = invisible."
+        type: variable-number-slider
+        default: 0.08
+        min: 0
+        max: 0.5
+        step: 0.01
+    -
+        id: container-gap
+        title: "Container Spacing"
+        description: "Gap around split note panes in the main workspace."
+        type: variable-number-slider
+        default: 4
+        min: 0
+        max: 16
+        step: 1
+        format: px
+    -
         id: tint-section
         title: "🎨 Color Tint (Blend)"
         type: heading
@@ -434,6 +526,15 @@ body:not(.enchanted-animations-present) .style-settings-container {
   /* 0 = off, zero GPU cost */
   --border-opacity: 0.063;
   --glass-opacity: 0;
+
+  /* transparent containers */
+  --container-note-opacity-dark: 0.45;
+  --container-note-opacity-light: 0.55;
+  --container-sidebar-opacity-dark: 0.35;
+  --container-sidebar-opacity-light: 0.45;
+  --container-radius: 10px;
+  --container-border-opacity: 0.08;
+  --container-gap: 4px;
 
   /* background overlay (dim/tint without blend mode) */
   --bg-dim-color: #000000;
@@ -1827,6 +1928,78 @@ body.accent-everywhere hr {
 }
 
 /* ===================== Accent Everywhere Snippet ===================== */
+
+/* ===================== Transparent Containers ===================== */
+/*
+   Optional translucent containers for main note panes and sidebars
+   Toggle and customize via Style Settings > Containers
+*/
+
+body.transparent-containers.theme-dark {
+  --container-note-bg: rgba(var(--container-color-r, 18), var(--container-color-g, 18), var(--container-color-b, 22), var(--container-note-opacity-dark));
+  --container-sidebar-bg: rgba(var(--container-color-r, 18), var(--container-color-g, 18), var(--container-color-b, 22), var(--container-sidebar-opacity-dark));
+  --container-border-color: rgba(255, 255, 255, var(--container-border-opacity));
+}
+
+body.transparent-containers.theme-light {
+  --container-note-bg: rgba(var(--container-color-r, 255), var(--container-color-g, 255), var(--container-color-b, 255), var(--container-note-opacity-light));
+  --container-sidebar-bg: rgba(var(--container-color-r, 255), var(--container-color-g, 255), var(--container-color-b, 255), var(--container-sidebar-opacity-light));
+  --container-border-color: rgba(0, 0, 0, var(--container-border-opacity));
+}
+
+/* Main note panes */
+body.transparent-containers .workspace-split.mod-root .workspace-leaf-content {
+  background-color: var(--container-note-bg);
+  border: 1px solid var(--container-border-color);
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Keep inner header and content transparent to avoid stacking opacity */
+body.transparent-containers .workspace-split.mod-root .workspace-leaf-content>.view-header,
+body.transparent-containers .workspace-split.mod-root .workspace-leaf-content>.view-content {
+  background-color: transparent;
+}
+
+/* Subtle spacing around split tabs in the main workspace */
+body.transparent-containers .workspace-split.mod-root .workspace-tabs {
+  padding: var(--container-gap);
+  box-sizing: border-box;
+}
+
+/* Sidebars (left and right, excluded on mobile and when containers-no-sidebars is enabled) */
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-left-split .workspace-leaf-content,
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content {
+  background-color: var(--container-sidebar-bg);
+  border: 1px solid var(--container-border-color);
+  border-radius: var(--container-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-left-split .workspace-leaf-content>.view-header,
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-left-split .workspace-leaf-content>.view-content,
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content>.view-header,
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-right-split .workspace-leaf-content>.view-content {
+  background-color: transparent;
+}
+
+/* Active tabs (.workspace-tab-header.tappable.is-active) */
+body.transparent-containers .workspace-split.mod-root .workspace-tab-header.tappable.is-active {
+  background-color: var(--container-note-bg);
+  border: 1px solid var(--container-border-color);
+  box-sizing: border-box;
+}
+
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-left-split .workspace-tab-header.tappable.is-active,
+body.transparent-containers:not(.containers-no-sidebars):not(.is-mobile) .workspace-split.mod-right-split .workspace-tab-header.tappable.is-active {
+  background-color: var(--container-sidebar-bg);
+  border: 1px solid var(--container-border-color);
+  box-sizing: border-box;
+}
+
+/* ===================== Transparent Containers ===================== */
 
 /* ===================== Animate Note Opening ===================== */
 /*
