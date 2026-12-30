@@ -26,6 +26,7 @@ The theme is fully responsive and **supports both Light and Dark modes**, adapti
 - **Integration with plugins**: Some plugins just look better with this theme due to **seamless integration**, taking them into account in the code.
 - **Integration with snippets**: The theme includes built-in custom snippets, for example: [Accent everywhere](https://github.com/Oczko24/Obsidian-things/blob/main/snippets/Accent%20everywhere.css). You can enable them via Style Settings:)
 - **Style Settings**: You can fully customize the look of this theme via [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin.
+- **Transparent Containers**: Optional glass-like containers for notes and sidebars with customizable opacity, color, border, radius, and spacing via Style Settings.
 <!--
 Comment for dev to future improvement of readme 
 
